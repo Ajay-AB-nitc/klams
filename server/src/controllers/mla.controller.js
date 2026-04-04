@@ -2,9 +2,7 @@ import { pool } from "../db/index.js";
 
 export const getMLAs = async (req, res) => {
   try {
-    console.log("getMlas called");
     const result = await pool.query("SELECT * FROM mla ORDER BY name");
-    console.log("getMlas got query");
     res.json(result.rows);
   } catch (error) {
     console.error("Error fetching MLAs:", error);

@@ -284,3 +284,132 @@ a {
   font-size: 1.125rem;
   font-weight: 500;
 }
+
+/* ============================
+   Navbar Dropdown Styles
+   ============================ */
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.dropdown:hover .dropbtn {
+  color: var(--text-primary);
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: var(--card-bg);
+  min-width: 200px;
+  box-shadow: var(--shadow-lg);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+  padding: 0.5rem;
+  z-index: 50;
+  margin-top: 0.5rem;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-content a {
+  color: var(--text-secondary);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  display: block;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.dropdown-content a:hover {
+  background-color: var(--card-hover);
+  color: var(--primary);
+}
+
+/* ============================
+   Data Table Styles
+   ============================ */
+
+.full-width {
+  width: 100%;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.data-table thead {
+  background: rgba(99, 102, 241, 0.05); /* very subtle primary tint */
+}
+
+.data-table th {
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.data-table th:first-child {
+  border-top-left-radius: 0.75rem;
+}
+.data-table th:last-child {
+  border-top-right-radius: 0.75rem;
+}
+
+.data-table tbody tr {
+  transition: background-color 0.2s;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--card-hover);
+}
+
+.data-table td {
+  padding: 1rem 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+/* the last row doesn't need a bottom border */
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
