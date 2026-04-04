@@ -4,7 +4,7 @@ export default function MLAs(){
   const [mlas, setMlas] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/mlas")
+    fetch("http://localhost:5003/mlas")
       .then(res => res.json())
       .then(data => setMlas(data));
   }, []);

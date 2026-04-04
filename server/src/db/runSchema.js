@@ -1,4 +1,4 @@
-import { pool } from "./src/db/index.js";
+import { pool } from "./index.js";
 import fs from "fs";
 
 const sql = fs.readFileSync("./src/db/schema.sql").toString();
