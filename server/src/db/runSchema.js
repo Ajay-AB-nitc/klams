@@ -1,7 +1,7 @@
 import { pool } from "./index.js";
 import fs from "fs";
 
-const sql = fs.readFileSync("./src/db/schema.sql").toString();
+const sql = fs.readFileSync("./dummy.sql").toString();
 
 pool.query(sql)
   .then(() => {
