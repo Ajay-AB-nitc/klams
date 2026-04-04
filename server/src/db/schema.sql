@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS mlas (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  constituency TEXT NOT NULL,
+  party TEXT NOT NULL,
+  district TEXT NOT NULL,
+  year INT NOT NULL
+);
