@@ -7,6 +7,8 @@ import ElectionDetail from "../pages/ElectionDetail";
 import DataViewer from "../pages/DataViewer";
 import Governments from "../pages/Governments";
 import GovernmentDetail from "../pages/GovernmentDetail";
+import Constituencies from "../pages/Constituencies";
+import ConstituencyDetail from "../pages/ConstituencyDetail";
 import NotFound from "../pages/NotFound";
 
 export default function AppRoutes() {
@@ -19,6 +21,8 @@ export default function AppRoutes() {
       <Route path="/elections/:id" element={<ElectionDetail />} />
       <Route path="/governments" element={<Governments />} />
       <Route path="/governments/:id" element={<GovernmentDetail />} />
+      <Route path="/constituencies" element={<Constituencies />} />
+      <Route path="/constituencies/:id" element={<ConstituencyDetail />} />
       <Route path="/data/:entity" element={<DataViewer />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
