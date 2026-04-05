@@ -1,9 +1,16 @@
+import React from 'react';
+import Geomap from '../components/Geomap';
 
-export default function Home(){
-    return(
-        <div>
-            HOME
+export default function Home() {
+    return (
+        <div className="page-container">
+            <header className="page-header" style={{ textAlign: "center" }}>
+                <h1>Kerala Assembly Elections Tracker</h1>
+                <p>Click any constituency on the map below to instantly jump to its historical timeline of winners!</p>
+            </header>
+            <div style={{ maxWidth: "800px", margin: "0 auto" }}>
+                <Geomap />
+            </div>
         </div>
     );
-
 }
