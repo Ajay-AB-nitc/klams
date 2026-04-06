@@ -4,10 +4,10 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-logo">
-          KLAMS
-        </Link>
         <div className="navbar-links">
+          <Link to="/" className="navbar-brand">
+            KLAMS
+          </Link>
           <Link to="/">Home</Link>
           <Link to="/mlas">MLAs</Link>
           <Link to="/elections">Elections</Link>

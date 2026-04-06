@@ -10,7 +10,7 @@ export default function DataViewer() {
 
   useEffect(() => {
     let ignore = false;
-    
+
     async function fetchData() {
       try {
         const res = await fetch(`http://localhost:5011/${entity}`);
@@ -51,7 +51,7 @@ export default function DataViewer() {
       </header>
 
       {loading && <div className="loading">Loading data...</div>}
-      
+
       {error && (
         <div className="error-container">
           <h2>Oops!</h2>
@@ -60,7 +60,7 @@ export default function DataViewer() {
       )}
 
       {!loading && !error && (
-        <div className="card full-width">
+        <div className="table-container full-width">
           <DataTable data={data} />
         </div>
       )}
