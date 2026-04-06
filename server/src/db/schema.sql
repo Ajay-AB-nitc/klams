@@ -1,5 +1,5 @@
 -- =========================
--- DROP TABLES (safe order)
+-- DROP TABLES
 -- =========================
 DROP TABLE IF EXISTS Opposition CASCADE;
 DROP TABLE IF EXISTS Government CASCADE;
@@ -19,7 +19,7 @@ DROP TABLE IF EXISTS Party CASCADE;
 -- PARTY
 -- =========================
 CREATE TABLE Party (
-    party_id SERIAL PRIMARY KEY,
+    party_id INT PRIMARY KEY,
     name VARCHAR(255) UNIQUE NOT NULL,
     abbreviation VARCHAR(50)
 );
@@ -28,7 +28,7 @@ CREATE TABLE Party (
 -- DISTRICT
 -- =========================
 CREATE TABLE District (
-    district_id SERIAL PRIMARY KEY,
+    district_id INT PRIMARY KEY,
     name VARCHAR(255) UNIQUE NOT NULL
 );
 
@@ -36,7 +36,7 @@ CREATE TABLE District (
 -- CONSTITUENCY
 -- =========================
 CREATE TABLE Constituency (
-    constituency_id SERIAL PRIMARY KEY,
+    constituency_id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     district_id INT NOT NULL,
     created_year INT,
@@ -46,10 +46,10 @@ CREATE TABLE Constituency (
 );
 
 -- =========================
--- MLA
+-- MLA (changed)
 -- =========================
 CREATE TABLE MLA (
-    mla_id SERIAL PRIMARY KEY,
+    mla_id VARCHAR(50) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     date_of_birth DATE,
     gender VARCHAR(20)
@@ -59,7 +59,7 @@ CREATE TABLE MLA (
 -- ELECTION
 -- =========================
 CREATE TABLE Election (
-    election_id SERIAL PRIMARY KEY,
+    election_id INT PRIMARY KEY,
     year INT NOT NULL,
     type VARCHAR(50) NOT NULL,
     UNIQUE (year, type)
@@ -69,10 +69,10 @@ CREATE TABLE Election (
 -- CANDIDATE
 -- =========================
 CREATE TABLE Candidate (
-    candidate_id SERIAL PRIMARY KEY,
+    candidate_id INT PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     party_id INT NOT NULL,
-    mla_id INT,
+    mla_id VARCHAR(50),
     FOREIGN KEY (party_id) REFERENCES Party(party_id) ON DELETE CASCADE,
     FOREIGN KEY (mla_id) REFERENCES MLA(mla_id) ON DELETE SET NULL
 );
@@ -81,7 +81,7 @@ CREATE TABLE Candidate (
 -- ELECTION CONTEST
 -- =========================
 CREATE TABLE Election_Contest (
-    contest_id SERIAL PRIMARY KEY,
+    contest_id INT PRIMARY KEY,
     election_id INT NOT NULL,
     constituency_id INT NOT NULL,
     UNIQUE (election_id, constituency_id),
@@ -93,7 +93,7 @@ CREATE TABLE Election_Contest (
 -- ELECTION RESULT
 -- =========================
 CREATE TABLE Election_Result (
-    result_id SERIAL PRIMARY KEY,
+    result_id INT PRIMARY KEY,
     contest_id INT NOT NULL,
     candidate_id INT NOT NULL,
     votes INT NOT NULL CHECK (votes >= 0),
@@ -106,8 +106,8 @@ CREATE TABLE Election_Result (
 -- MLA TERM
 -- =========================
 CREATE TABLE MLA_Term (
-    term_id SERIAL PRIMARY KEY,
-    mla_id INT NOT NULL,
+    term_id INT PRIMARY KEY,
+    mla_id VARCHAR(50) NOT NULL,
     constituency_id INT NOT NULL,
     party_id INT NOT NULL,
     election_id INT NOT NULL,
@@ -123,12 +123,12 @@ CREATE TABLE MLA_Term (
 -- COALITION
 -- =========================
 CREATE TABLE Coalition (
-    coalition_id SERIAL PRIMARY KEY,
+    coalition_id INT PRIMARY KEY,
     name VARCHAR(255) UNIQUE NOT NULL
 );
 
 -- =========================
--- COALITION PARTY (M:N)
+-- COALITION PARTY
 -- =========================
 CREATE TABLE Coalition_Party (
     coalition_id INT NOT NULL,
@@ -142,10 +142,10 @@ CREATE TABLE Coalition_Party (
 -- GOVERNMENT
 -- =========================
 CREATE TABLE Government (
-    government_id SERIAL PRIMARY KEY,
+    government_id INT PRIMARY KEY,
     election_id INT UNIQUE NOT NULL,
     coalition_id INT NOT NULL,
-    chief_minister_id INT NOT NULL,
+    chief_minister_id VARCHAR(50) NOT NULL,
     start_year INT,
     end_year INT,
     FOREIGN KEY (election_id) REFERENCES Election(election_id) ON DELETE CASCADE,
@@ -157,17 +157,17 @@ CREATE TABLE Government (
 -- OPPOSITION
 -- =========================
 CREATE TABLE Opposition (
-    opposition_id SERIAL PRIMARY KEY,
+    opposition_id INT PRIMARY KEY,
     election_id INT UNIQUE NOT NULL,
     coalition_id INT NOT NULL,
-    leader_id INT NOT NULL,
+    leader_id VARCHAR(50) NOT NULL,
     FOREIGN KEY (election_id) REFERENCES Election(election_id) ON DELETE CASCADE,
     FOREIGN KEY (coalition_id) REFERENCES Coalition(coalition_id) ON DELETE CASCADE,
     FOREIGN KEY (leader_id) REFERENCES MLA(mla_id) ON DELETE CASCADE
 );
 
 -- =========================
--- INDEXES (Performance)
+-- INDEXES
 -- =========================
 CREATE INDEX idx_constituency_district ON Constituency(district_id);
 CREATE INDEX idx_candidate_party ON Candidate(party_id);
